@@ -55,8 +55,9 @@ of a given rank.
 
 \section{Preliminaries}
 All automata considered in this paper are deterministic and complete. Let
-$A=(Q,\Sigma,\delta)$ be an automaton with $|Q|=n$. We use the notation $qw$ for
-$\delta(q,w)$, and for $S\subseteq Q$ and $w\in\Sigma^*$ we set
+$A=(Q,\Sigma,\delta)$ be an automaton with $n$ states labeled so that
+$Q=\{1,\ldots,n\}$. For $q\in Q$ and $w\in\Sigma^*$, write $qw=\delta(q,w)$.
+For $S\subseteq Q$, set
 \[
  Sw=\{qw:q\in S\},\qquad
  Sw^{-1}=\{q\in Q:qw\in S\}.
@@ -71,23 +72,35 @@ minimum length of such a word by $\av(T)$ whenever it exists.
 We represent the action of a word $w$ by its transition matrix $[w]$, whose rows
 and columns are indexed by $Q$, with $[w]_{ij}=1$ if $iw=j$, and $0$ otherwise.
 Thus $[uv]=[u][v]$. Let $e_z$ denote the standard basis row vector corresponding
-to a state $z$, let $\one$ denote the all-ones row vector, and let $\chi_S$
-denote the characteristic column vector of $S$. For a positive row vector
-$\lambda\in\R^n$, define the weighted cardinality of $S$ by
+to a state $z$, and let $\one$ denote the all-ones row vector. For $S\subseteq Q$,
+let $\one_S$ denote the characteristic column vector with entry $1$ at each
+$z\in S$ and $0$ elsewhere. Given a row vector
+$\lambda=(\lambda_1,\ldots,\lambda_n)$ with $\lambda_i>0$ for all $i\in Q$,
+define the weighted cardinality of $S$ by
 \[
- \mu(S)=\lambda\chi_S=\sum_{z\in S}\lambda_z.
+ \mu(S)=\sum_{z\in S}\lambda_z.
 \]
-Here $\lambda_z$ is the weight assigned to state $z$, and the coordinate of
-$\chi_S$ indexed by $z$ is $1$ if $z\in S$ and $0$ otherwise. Thus $\mu(S)$ is a
-scalar, obtained by multiplying a row vector by a column vector. Since the
-coordinate of $[w]\chi_S$ indexed by $z$ is $1$ precisely when $zw\in S$, we
-have
+Since the coordinate of $[w]\one_S$ indexed by $z$ is $1$ precisely when
+$zw\in S$, we have
 \[
- \chi_{Sw^{-1}}=[w]\chi_S,\qquad
- \mu(Sw^{-1})=\lambda[w]\chi_S.
+ \one_{Sw^{-1}}=[w]\one_S,\qquad
+ \mu(Sw^{-1})=\lambda[w]\one_S.
 \]
 
-We will use the following elementary fact.
+\begin{lemma}\label{lem:coordinate-sum}
+For any word $w\in\Sigma^*$ and any row vector $u\in\R^n$, the vectors $u[w]$
+and $u$ have the same coordinate sum.
+\end{lemma}
+\begin{proof}
+For each $z\in Q$, the coordinate $(u[w])_z$ is the sum of $u_q$ over the
+states $q$ with $qw=z$. Each $q$ has exactly one image under $w$, so
+\[
+ \sum_{z\in Q}(u[w])_z
+ =\sum_{z\in Q}\sum_{q\in Q:\,qw=z}u_q
+ =\sum_{q\in Q}u_q.
+\]
+\end{proof}
+
 \begin{lemma}\label{lem:pair}
 Let $A$ be a synchronizing automaton with $n$ states. Every nonempty subset
 $S\subseteq Q$ can be mapped to a singleton by a word of length at most
@@ -119,23 +132,23 @@ $L+n-D$ satisfying
 \]
 \end{lemma}
 \begin{proof}
-First, we show that $d\neq0$. Suppose to the contrary that $d=0$. By the
-definition of $d$, this means that $\lambda[b]=\lambda$. Together with the
-assumption $\lambda[a]=\lambda$, it implies that $\lambda[w]=\lambda$ for every
-$w\in\{a,b\}^*$. However, since $A$ is synchronizing, there exists a reset word
-$w$ mapping all states to some $z\in Q$. Applying $[w]$ to $\lambda$ gives:
+Fix a nonempty proper subset $S\subsetneq Q$, so $0<\mu(S)<\mu(Q)$. If a reset
+word $w$ sends every state to $z$, then $Sw^{-1}=\varnothing$ when $z\notin S$
+and $Sw^{-1}=Q$ when $z\in S$. In either case, $\mu(Sw^{-1})\neq\mu(S)$.
+Let $x$ be a shortest word with $\mu(Sx^{-1})\neq\mu(S)$. Since $x$ is
+nonempty, write $x=cy$ with $c\in\{a,b\}$. By minimality,
+$\mu(Sy^{-1})=\mu(S)$, so
 \[
-\lambda[w]=\left(\sum_{u\in Q}\lambda_u\right)e_z.
+ 0\neq\mu(S(cy)^{-1})-\mu(Sy^{-1})=(\lambda[c]-\lambda)[y]\one_S.
 \]
-Since $n\geq2$ and every coordinate of $\lambda$ is strictly positive, this
-vector is different from $\lambda$. This contradiction proves that $d\neq0$ and hence $D\geq1$.
-We next establish a bound on the length of words needed to generate the linear
-space of all vectors of the form $d[a^iv]$, where $0\leq i\leq L$ and
-$v\in\{a,b\}^*$. Let
+Since $\lambda[a]=\lambda$, we have $c=b$ and hence $d[y]\one_S\neq0$.
+In particular, $d\neq0$ and $D\geq1$.
+
+To bound the length of a word witnessing a nonzero product, let
 \[
  V_0=\operatorname{span}\{d[a^i]:0\leq i\leq L\}.
 \]
-For every subspace $U$ of row vectors and every letter $c\in\{a,b\}$, let
+For every subspace $U$ of  row vectors and every letter $c\in\{a,b\}$, let
 $U[c]=\{u[c]:u\in U\}$ denote its image under the transition matrix $[c]$.
 Starting with $V_0$, recursively define
 \[
@@ -147,26 +160,21 @@ Starting with $V_0$, recursively define
 \]
 
 
-Clearly, we have an ascending chain
-\[
- V_0\subseteq V_1\subseteq V_2\subseteq\cdots.
-\]
-Suppose that $V_j=V_{j+1}$ for some $j$. Then $V_j[a]\subseteq V_j$ and
-$V_j[b]\subseteq V_j$. Hence $V_j$ is closed under the action of both transition
-matrices, and, by induction on word length, it is closed under the action of the
-transition matrix of every word. Applying further letters cannot generate any
-vector outside $V_j$, so $V_j=V_{j+1}=V_{j+2}=\cdots$. Thus, until the chain
-stabilizes, the dimension must increase by at least one at every step.
-
-Multiplication by a transition matrix for every word
-preserves the sum of the coordinates of a row vector. Since
-$d=\lambda[b]-\lambda$, the coordinates of $d$ sum to zero. It follows that all
-vectors in every $V_j$ belong to the subspace
+The spaces form an ascending chain
+$V_0\subseteq V_1\subseteq V_2\subseteq\cdots$. By
+Lemma~\ref{lem:coordinate-sum}, $d=\lambda[b]-\lambda$ has coordinate sum zero,
+as does every generator $d[a^iv]$. Thus every $V_j$ lies in the subspace
 \[
  H=\left\{u\in\R^n:\sum_{z\in Q}u_z=0\right\},
 \]
-which has dimension $n-1$. As $\dim V_0=D$, there can be at most $n-1-D$ strict
-inclusions in the chain. Consequently,
+which has dimension $n-1$. Each strict inclusion increases the dimension by at
+least one. If the first $n-D$ inclusions were all strict, then
+$\dim V_{n-D}\geq D+(n-D)=n$, contradicting $V_{n-D}\subseteq H$. Thus
+$V_j=V_{j+1}$ for some $j\leq n-1-D$.
+
+Fix such an index $j$. Since $V_{j+1}=V_j$, we have $V_j[a]\subseteq V_j$ and
+$V_j[b]\subseteq V_j$ and hence, $V_j=V_{j+1}=V_{j+2}=\cdots$. Since $j\leq n-1-D$,
+it follows that
 \begin{equation}\label{eq:stabilization}
  V_{n-1-D}=V_{n-D}=V_{n-D+1}=\cdots.
 \end{equation}
@@ -174,52 +182,27 @@ In particular, any vector $d[a^iv]$, with $0\leq i\leq L$ and $v$ of arbitrary
 length, belongs to $V_{n-1-D}$ and can therefore be expressed as a linear
 combination of vectors of the same form with $|v|\leq n-1-D$.
 
-Fix a nonempty proper subset $S$ of $Q$. We claim that $d[a^iv]\chi_S\neq0$ for
-some $i\in\{0,\ldots,L\}$ and some word $v$. Otherwise, in particular,
-$d[v]\chi_S=0$ for every word $v$. For every word $u=\sigma_1\cdots\sigma_t$,
-telescoping gives
-\begin{align}
- \lambda[u]-\lambda
- &=\sum_{j=1}^t(\lambda[\sigma_j]-\lambda)
-     [\sigma_{j+1}\cdots\sigma_t]\notag\\
- &=\sum_{\substack{1\leq j\leq t\\\sigma_j=b}}
-      d[\sigma_{j+1}\cdots\sigma_t].\label{eq:telescoping}
-\end{align}
-It would follow that $\lambda[u]\chi_S=\mu(S)$ for every word $u$. However, if
-$u$ is a reset word, then $Su^{-1}$ is either $\varnothing$ or $Q$,
-contradicting $0<\mu(S)<\mu(Q)$. This proves the claim.
+Since $d[y]\in V_{n-1-D}$ and $d[y]\one_S\neq0$, at least one generator of
+$V_{n-1-D}$ has nonzero product with $\one_S$. Choose a shortest word $v$ with
+$d[a^iv]\one_S\neq0$ for some $0\leq i\leq L$. The generator gives
+$|v|\leq n-1-D$, and the word $y$ satisfies the same condition with $i=0$,
+so $|v|\leq |y|<|x|$. By minimality of $x$, we have $\mu(Sv^{-1})=\mu(S)$.
 
-By the claim and~\eqref{eq:stabilization}, the stabilized space $V_{n-1-D}$
-contains a row vector whose product with $\chi_S$ is nonzero. If every generator
-$d[a^iv]$ with $0\leq i\leq L$ and $|v|\leq n-1-D$ had zero product with
-$\chi_S$, then, by linearity, every vector in their span would also have zero
-product with $\chi_S$. This would contradict the claim. Thus there exist $i$ and
-$v$ satisfying
+Multiplying~\eqref{eq:average} on the right by $[v]\one_S$ gives
 \[
- 0\leq i\leq L,\qquad |v|\leq n-1-D,\qquad d[a^iv]\chi_S\neq0.
-\]
-Choose a shortest word $v$ with this property (for some $i$). Every proper
-suffix $u$ of $v$ is shorter than $v$, and therefore $d[u]\chi_S=0$ by
-minimality, taking $i=0$ in the defining property. All suffixes occurring in the
-sum in~\eqref{eq:telescoping} for the word $v$ are proper suffixes. Hence each
-summand vanishes after multiplication by $\chi_S$, giving
-$\lambda[v]\chi_S=\mu(S)$. The same equality holds trivially if $v=\varepsilon$.
-
-Multiplying~\eqref{eq:average} on the right by $[v]\chi_S$ gives
-\[
- \sum_{i=0}^L\alpha_i d[a^iv]\chi_S=0.
+ \sum_{i=0}^L\alpha_i d[a^iv]\one_S=0.
 \]
 Since each coefficient is positive and at least one summand is nonzero, there
 exist indices $i_+$ and $i_-$ such that
 \[
- d[a^{i_+}v]\chi_S>0,\qquad d[a^{i_-}v]\chi_S<0.
+ d[a^{i_+}v]\one_S>0,\qquad d[a^{i_-}v]\one_S<0.
 \]
 For every $i$, we have
 \begin{align*}
  \mu(S(ba^iv)^{-1})
- &=\lambda[ba^iv]\chi_S\\
- &=\lambda[v]\chi_S+d[a^iv]\chi_S\\
- &=\mu(S)+d[a^iv]\chi_S.
+ &=\lambda[ba^iv]\one_S\\
+ &=\mu(Sv^{-1})+d[a^iv]\one_S\\
+ &=\mu(S)+d[a^iv]\one_S.
 \end{align*}
 Consequently, $w_+=ba^{i_+}v$ and $w_-=ba^{i_-}v$ satisfy the required
 inequalities. Their lengths are at most $1+L+(n-1-D)=L+n-D$.
@@ -250,13 +233,16 @@ corresponding to the eigenvalue $1$, that is, $\lambda[a]=\lambda$. Since $a$ is
 a permutation consisting of two cycles, its left eigenspace for the eigenvalue
 $1$ consists precisely of the row vectors that are constant on each of the two
 cycles. It has dimension two, and a basis is given by the characteristic row
-vectors of $C_1$ and $C_2$. We may therefore choose the two positive weights
-independently, subject to the additional averaging identity required in
-Lemma~\ref{lem:averaging}.
-
-In order to compensate for the imbalance between the transitions crossing the
-two cycles, define a positive integer weight vector $\lambda$ by assigning
-weight $s$ to each state of $C_1$ and weight $r$ to each state of $C_2$. Thus
+vectors of $C_1$ and $C_2$. To satisfy the averaging identity in
+Lemma~\ref{lem:averaging}, choose the coordinates
+\[
+ \lambda_z=
+ \begin{cases}
+  s, & z\in C_1,\\
+  r, & z\in C_2.
+ \end{cases}
+\]
+This gives
 \begin{equation}\label{eq:weights}
  \mu(T)=s|T\cap C_1|+r|T\cap C_2|.
 \end{equation}
@@ -268,15 +254,17 @@ Since $a$ preserves both cycles, $\lambda[a]=\lambda$. Consider the matrix
 \end{equation}
 For any row vector $u$, the vector $uJ$ is obtained by replacing the coordinates
 of $u$ in each cycle by their average within that cycle. Indeed, the first
-normalized sum averages the coordinates on $C_1$ and the second on $C_2$. Both
-commute and preserve the total weight on each cycle, as well as a constant
-vector on that cycle.
+normalized sum averages the coordinates on $C_1$ and the second on $C_2$. The
+two sums commute and fix vectors that are constant on each cycle. Applying
+Lemma~\ref{lem:coordinate-sum} to the restrictions of the powers of $a$ shows
+that each average preserves the coordinate sum on each cycle.
 
-The total weight of $\lambda[b]$ on $C_1$ is
+The sum of the coordinates of $\lambda[b]$ indexed by $C_1$ is
 \[
- \lambda[b]\chi_{C_1}=s(p-r)+rs=sp=\lambda\chi_{C_1}.
+ \sum_{z\in C_1}(\lambda[b])_z=\mu(C_1b^{-1})=s(p-r)+rs=sp=\mu(C_1).
 \]
-Similarly, the total weight on $C_2$ is $rq$. It follows that
+By Lemma~\ref{lem:coordinate-sum}, the coordinate sum of $\lambda[b]$ is
+$\mu(Q)=sp+rq$, so the sum over $C_2$ is $rq=\mu(C_2)$. It follows that
 \begin{equation}\label{eq:stationary}
  \lambda[b]J=\lambda,\qquad (\lambda[b]-\lambda)J=0.
 \end{equation}
@@ -312,13 +300,13 @@ We have
 If $r=s$, then $\rt(A)\leq(n-1)(2n-3)$.
 \end{proposition}
 \begin{proof}
-Start with a singleton in $C_1$, of weight $s$. Whenever the current subset is a
-proper subset of $Q$, apply the inverse of a weighted extending word from
-Corollary~\ref{cor:decrease}. Each step increases its weight by at least one.
-Since the total weight is $sp+rq$, after at most $sp+rq-s$ steps the entire
-state set is obtained. Concatenating the extending words in reverse order gives
-a reset word, proving the first inequality. If $r=s$, weighted extension is
-equivalent to ordinary extension, so at most $n-1$ steps are required.
+Start with $\{z\}$ for some $z\in C_1$, so $\mu(\{z\})=s$. Whenever the current
+subset is a proper subset of $Q$, apply the inverse of a weighted extending word
+from Corollary~\ref{cor:decrease}. Each step increases $\mu$ by at least one.
+Since $\mu(Q)=sp+rq$, after at most $sp+rq-s$ steps the entire state set is
+obtained. Concatenating the extending words in reverse order gives a reset
+word, proving the first inequality. If $r=s$, weighted extension is equivalent
+to ordinary extension, so at most $n-1$ steps are required.
 \end{proof}
 
 \subsection{Weighted avoidance}
@@ -440,8 +428,10 @@ balanced case follows directly from Proposition~\ref{prop:extension}.
 
 \section{Consequences for the rank deficiency}
 Let $d=n-\rank(b)$ denote the rank deficiency of $b$ and let $h=s-r$. For a
-state $z\in Q$, put $\Delta(z)=|zb^{-1}|-1$. Exactly $d$ states satisfy
-$\Delta(z)=-1$, and the positive values of $\Delta(z)$ sum to $d$. Moreover,
+state $z\in Q$, put $\Delta(z)=|zb^{-1}|-1=(\one[b])_z-1$. By
+Lemma~\ref{lem:coordinate-sum}, $\sum_{z\in Q}\Delta(z)=0$. Exactly $d$ states
+satisfy $\Delta(z)=-1$, so the positive values of $\Delta(z)$ sum to $d$.
+Moreover,
 \begin{equation}\label{eq:imbalance}
  h=s-r=|C_1b^{-1}|-|C_1|=\sum_{z\in C_1}\Delta(z).
 \end{equation}
