@@ -1,0 +1,531 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[top=23mm,bottom=23mm,left=25mm,right=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{microtype}
+\usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
+\addbibresource{references.bib}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\rt}{\operatorname{rt}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\R}{\mathbb{R}}
+\title{Reset Thresholds of Synchronizing Automata\\with Two-Cycle Permutations}
+\author{Jakub Ruszil}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We consider strongly connected binary synchronizing automata in which one letter
+induces a permutation consisting of exactly two cycles. Let $r$ and $s$, with
+$1\leq r\leq s$, be the numbers of transitions induced by the other letter from
+one cycle to the other in the respective directions, and let $m$ be its rank. By
+combining weighted averaging with avoiding words and an amortized rank-reduction
+argument, we obtain an upper bound of $O(n^2\min\{m,s,\sqrt{ns/r}\})$ on the
+reset threshold. In particular, the bound is subcubic whenever $r$ tends to
+infinity, and is $O(n^{5/2})$ if $s/r$ is bounded. An immediate consequence is
+an $O(n^{5/2})$ bound when the second letter has rank $n-1$. We also obtain a
+quadratic bound when $r=s$, and the \v{C}ern\'y bound for a particular
+configuration of the defective image states of a rank-$(n-1)$ letter.
+\end{abstract}
+
+\section{Introduction}
+The \v{C}ern\'y conjecture states that every synchronizing automaton with $n$
+states admits a reset word of length at most $(n-1)^2$. In this paper we
+consider a binary automaton in which one letter induces a permutation with
+exactly two cycles. Rather than requiring each proper subset to admit a short
+extending word with respect to its ordinary cardinality, we consider a weighted
+cardinality determined by the transitions between the two cycles.
+
+Our approach combines the algebraic averaging method (see,
+e.g.,~\cite{Steinberg}) with rank reduction by means of avoiding words, as
+studied in~\cite{Szykula,FerensSV}. The weights are chosen so that a transition
+on the nonpermutation letter, followed by a random power of the permutation
+letter, preserves weighted cardinality in expectation. We use both directions of
+the resulting averaging argument: increasing weighted cardinality to obtain a
+reset word directly, and decreasing weighted cardinality to construct avoiding
+words. The latter are used to eliminate small preimages of states under a word
+of a given rank.
+
+\section{Preliminaries}
+All automata considered in this paper are deterministic and complete. Let
+$A=(Q,\Sigma,\delta)$ be an automaton with $|Q|=n$. We use the notation $qw$ for
+$\delta(q,w)$, and for $S\subseteq Q$ and $w\in\Sigma^*$ we set
+\[
+ Sw=\{qw:q\in S\},\qquad
+ Sw^{-1}=\{q\in Q:qw\in S\}.
+\]
+The rank of a word $w$ is $\rank(w)=|Qw|$. A word of rank one is a \emph{reset
+word}, and an automaton admitting a reset word is \emph{synchronizing}. For a
+synchronizing automaton $A$, let $\rt(A)$ denote the length of a shortest reset
+word. A word $w$ \emph{avoids} a subset $T\subseteq Q$ if
+$Qw\cap T=\varnothing$, or equivalently $Tw^{-1}=\varnothing$. We denote the
+minimum length of such a word by $\av(T)$ whenever it exists.
+
+We represent the action of a word $w$ by its transition matrix $[w]$, whose rows
+and columns are indexed by $Q$, with $[w]_{ij}=1$ if $iw=j$, and $0$ otherwise.
+Thus $[uv]=[u][v]$. Let $e_z$ denote the standard basis row vector corresponding
+to a state $z$, let $\one$ denote the all-ones row vector, and let $\chi_S$
+denote the characteristic column vector of $S$. For a positive row vector
+$\lambda\in\R^n$, define the weighted cardinality of $S$ by
+\[
+ \mu(S)=\lambda\chi_S=\sum_{z\in S}\lambda_z.
+\]
+Here $\lambda_z$ is the weight assigned to state $z$, and the coordinate of
+$\chi_S$ indexed by $z$ is $1$ if $z\in S$ and $0$ otherwise. Thus $\mu(S)$ is a
+scalar, obtained by multiplying a row vector by a column vector. Since the
+coordinate of $[w]\chi_S$ indexed by $z$ is $1$ precisely when $zw\in S$, we
+have
+\[
+ \chi_{Sw^{-1}}=[w]\chi_S,\qquad
+ \mu(Sw^{-1})=\lambda[w]\chi_S.
+\]
+
+We will use the following elementary fact.
+\begin{lemma}\label{lem:pair}
+Let $A$ be a synchronizing automaton with $n$ states. Every nonempty subset
+$S\subseteq Q$ can be mapped to a singleton by a word of length at most
+$(|S|-1)\binom n2$.
+\end{lemma}
+\begin{proof}
+A shortest word merging a given pair of distinct states cannot visit the same
+unordered pair of distinct states twice along its run in the power automaton.
+Since there are $\binom n2$ such pairs, its length is at most $\binom n2$.
+Repeatedly choosing and merging two states of the current image reduces its
+cardinality at least by one in each step, proving the bound.
+\end{proof}
+
+\section{A weighted averaging lemma}
+\begin{lemma}\label{lem:averaging}
+Let $A=(Q,\{a,b\},\delta)$ be a synchronizing automaton with $n\geq2$ states.
+Suppose that a positive row vector $\lambda$ satisfies $\lambda[a]=\lambda$. Set
+$d=\lambda[b]-\lambda$. Assume there exist positive real numbers
+$\alpha_0,\ldots,\alpha_L$, with $\sum_{i=0}^L\alpha_i=1$, such that
+\begin{equation}\label{eq:average}
+ \sum_{i=0}^L\alpha_i d[a^i]=0.
+\end{equation}
+Let $D=\dim\operatorname{span}\{d[a^i]:0\leq i\leq L\}$. Then for every nonempty
+proper subset $S\subsetneq Q$ there exist words $w_+,w_-$ of length at most
+$L+n-D$ satisfying
+\[
+ \mu(Sw_+^{-1})>\mu(S),\qquad
+ \mu(Sw_-^{-1})<\mu(S).
+\]
+\end{lemma}
+\begin{proof}
+First, we show that $d\neq0$. Suppose to the contrary that $d=0$. By the
+definition of $d$, this means that $\lambda[b]=\lambda$. Together with the
+assumption $\lambda[a]=\lambda$, it implies that $\lambda[w]=\lambda$ for every
+$w\in\{a,b\}^*$. However, since $A$ is synchronizing, there exists a reset word
+$w$ mapping all states to some $z\in Q$. Applying $[w]$ to $\lambda$ gives:
+\[
+\lambda[w]=\left(\sum_{u\in Q}\lambda_u\right)e_z.
+\]
+Since $n\geq2$ and every coordinate of $\lambda$ is strictly positive, this
+vector is different from $\lambda$. This contradiction proves that $d\neq0$ and hence $D\geq1$.
+We next establish a bound on the length of words needed to generate the linear
+space of all vectors of the form $d[a^iv]$, where $0\leq i\leq L$ and
+$v\in\{a,b\}^*$. Let
+\[
+ V_0=\operatorname{span}\{d[a^i]:0\leq i\leq L\}.
+\]
+For every subspace $U$ of row vectors and every letter $c\in\{a,b\}$, let
+$U[c]=\{u[c]:u\in U\}$ denote its image under the transition matrix $[c]$.
+Starting with $V_0$, recursively define
+\[
+ V_{j+1}=\operatorname{span}\bigl(V_j\cup V_j[a]\cup V_j[b]\bigr),\qquad j\geq0.
+\]
+ By induction on $j$, the recursive definition gives
+\[
+ V_j=\operatorname{span}\{d[a^iv]:0\leq i\leq L,\ |v|\leq j\}.
+\]
+
+
+Clearly, we have an ascending chain
+\[
+ V_0\subseteq V_1\subseteq V_2\subseteq\cdots.
+\]
+Suppose that $V_j=V_{j+1}$ for some $j$. Then $V_j[a]\subseteq V_j$ and
+$V_j[b]\subseteq V_j$. Hence $V_j$ is closed under the action of both transition
+matrices, and, by induction on word length, it is closed under the action of the
+transition matrix of every word. Applying further letters cannot generate any
+vector outside $V_j$, so $V_j=V_{j+1}=V_{j+2}=\cdots$. Thus, until the chain
+stabilizes, the dimension must increase by at least one at every step.
+
+Multiplication by a transition matrix for every word
+preserves the sum of the coordinates of a row vector. Since
+$d=\lambda[b]-\lambda$, the coordinates of $d$ sum to zero. It follows that all
+vectors in every $V_j$ belong to the subspace
+\[
+ H=\left\{u\in\R^n:\sum_{z\in Q}u_z=0\right\},
+\]
+which has dimension $n-1$. As $\dim V_0=D$, there can be at most $n-1-D$ strict
+inclusions in the chain. Consequently,
+\begin{equation}\label{eq:stabilization}
+ V_{n-1-D}=V_{n-D}=V_{n-D+1}=\cdots.
+\end{equation}
+In particular, any vector $d[a^iv]$, with $0\leq i\leq L$ and $v$ of arbitrary
+length, belongs to $V_{n-1-D}$ and can therefore be expressed as a linear
+combination of vectors of the same form with $|v|\leq n-1-D$.
+
+Fix a nonempty proper subset $S$ of $Q$. We claim that $d[a^iv]\chi_S\neq0$ for
+some $i\in\{0,\ldots,L\}$ and some word $v$. Otherwise, in particular,
+$d[v]\chi_S=0$ for every word $v$. For every word $u=\sigma_1\cdots\sigma_t$,
+telescoping gives
+\begin{align}
+ \lambda[u]-\lambda
+ &=\sum_{j=1}^t(\lambda[\sigma_j]-\lambda)
+     [\sigma_{j+1}\cdots\sigma_t]\notag\\
+ &=\sum_{\substack{1\leq j\leq t\\\sigma_j=b}}
+      d[\sigma_{j+1}\cdots\sigma_t].\label{eq:telescoping}
+\end{align}
+It would follow that $\lambda[u]\chi_S=\mu(S)$ for every word $u$. However, if
+$u$ is a reset word, then $Su^{-1}$ is either $\varnothing$ or $Q$,
+contradicting $0<\mu(S)<\mu(Q)$. This proves the claim.
+
+By the claim and~\eqref{eq:stabilization}, the stabilized space $V_{n-1-D}$
+contains a row vector whose product with $\chi_S$ is nonzero. If every generator
+$d[a^iv]$ with $0\leq i\leq L$ and $|v|\leq n-1-D$ had zero product with
+$\chi_S$, then, by linearity, every vector in their span would also have zero
+product with $\chi_S$. This would contradict the claim. Thus there exist $i$ and
+$v$ satisfying
+\[
+ 0\leq i\leq L,\qquad |v|\leq n-1-D,\qquad d[a^iv]\chi_S\neq0.
+\]
+Choose a shortest word $v$ with this property (for some $i$). Every proper
+suffix $u$ of $v$ is shorter than $v$, and therefore $d[u]\chi_S=0$ by
+minimality, taking $i=0$ in the defining property. All suffixes occurring in the
+sum in~\eqref{eq:telescoping} for the word $v$ are proper suffixes. Hence each
+summand vanishes after multiplication by $\chi_S$, giving
+$\lambda[v]\chi_S=\mu(S)$. The same equality holds trivially if $v=\varepsilon$.
+
+Multiplying~\eqref{eq:average} on the right by $[v]\chi_S$ gives
+\[
+ \sum_{i=0}^L\alpha_i d[a^iv]\chi_S=0.
+\]
+Since each coefficient is positive and at least one summand is nonzero, there
+exist indices $i_+$ and $i_-$ such that
+\[
+ d[a^{i_+}v]\chi_S>0,\qquad d[a^{i_-}v]\chi_S<0.
+\]
+For every $i$, we have
+\begin{align*}
+ \mu(S(ba^iv)^{-1})
+ &=\lambda[ba^iv]\chi_S\\
+ &=\lambda[v]\chi_S+d[a^iv]\chi_S\\
+ &=\mu(S)+d[a^iv]\chi_S.
+\end{align*}
+Consequently, $w_+=ba^{i_+}v$ and $w_-=ba^{i_-}v$ satisfy the required
+inequalities. Their lengths are at most $1+L+(n-1-D)=L+n-D$.
+\end{proof}
+
+\section{Automata with a two-cycle permutation}
+For the remainder of this section let $A=(Q,\{a,b\},\delta)$ be a strongly
+connected synchronizing automaton, where $a$ induces a permutation consisting of
+two cycles $C_1,C_2$ of lengths $p,q$, respectively, with $p+q=n$. Set
+\begin{align*}
+ r&=|\{z\in C_1:zb\in C_2\}|,\\
+ s&=|\{z\in C_2:zb\in C_1\}|.
+\end{align*}
+Strong connectivity implies $r,s\geq1$. By interchanging the cycles if
+necessary, assume $r\leq s$. Let $m=\rank(b)$.
+
+\begin{theorem}\label{thm:main}
+Under the above assumptions,
+\[
+ \boxed{\rt(A)=O\left(n^2\min\left\{m,s,\sqrt{\frac{ns}{r}}\right\}\right).}
+\]
+The implied constant is absolute. In particular, if $r=s$, then $\rt(A)=O(n^2)$.
+\end{theorem}
+
+\subsection{The choice of weights}
+We seek a positive left eigenvector $\lambda$ of the transition matrix $[a]$
+corresponding to the eigenvalue $1$, that is, $\lambda[a]=\lambda$. Since $a$ is
+a permutation consisting of two cycles, its left eigenspace for the eigenvalue
+$1$ consists precisely of the row vectors that are constant on each of the two
+cycles. It has dimension two, and a basis is given by the characteristic row
+vectors of $C_1$ and $C_2$. We may therefore choose the two positive weights
+independently, subject to the additional averaging identity required in
+Lemma~\ref{lem:averaging}.
+
+In order to compensate for the imbalance between the transitions crossing the
+two cycles, define a positive integer weight vector $\lambda$ by assigning
+weight $s$ to each state of $C_1$ and weight $r$ to each state of $C_2$. Thus
+\begin{equation}\label{eq:weights}
+ \mu(T)=s|T\cap C_1|+r|T\cap C_2|.
+\end{equation}
+Since $a$ preserves both cycles, $\lambda[a]=\lambda$. Consider the matrix
+\begin{equation}\label{eq:J}
+ J=\frac{1}{pq}\left(\sum_{i=0}^{p-1}[a^i]\right)
+                   \left(\sum_{j=0}^{q-1}[a^j]\right)
+   =\frac{1}{pq}\sum_{i=0}^{p-1}\sum_{j=0}^{q-1}[a^{i+j}].
+\end{equation}
+For any row vector $u$, the vector $uJ$ is obtained by replacing the coordinates
+of $u$ in each cycle by their average within that cycle. Indeed, the first
+normalized sum averages the coordinates on $C_1$ and the second on $C_2$. Both
+commute and preserve the total weight on each cycle, as well as a constant
+vector on that cycle.
+
+The total weight of $\lambda[b]$ on $C_1$ is
+\[
+ \lambda[b]\chi_{C_1}=s(p-r)+rs=sp=\lambda\chi_{C_1}.
+\]
+Similarly, the total weight on $C_2$ is $rq$. It follows that
+\begin{equation}\label{eq:stationary}
+ \lambda[b]J=\lambda,\qquad (\lambda[b]-\lambda)J=0.
+\end{equation}
+Equivalently, if $I$ and $K$ are independent uniform random variables on
+$\{0,\ldots,p-1\}$ and $\{0,\ldots,q-1\}$, respectively, then for every
+$T\subseteq Q$,
+\[
+ \mathbb E\bigl[\mu(T(ba^{I+K})^{-1})\bigr]=\mu(T).
+\]
+It is important that the longest power of $a$ in~\eqref{eq:J} has length
+$p+q-2=n-2$, rather than $\operatorname{lcm}(p,q)-1$.
+
+\begin{corollary}\label{cor:decrease}
+For every nonempty proper subset $T\subsetneq Q$, there exist words $w_+,w_-$,
+both of length at most $2n-3$, such that
+\[
+ \mu(Tw_+^{-1})>\mu(T),\qquad \mu(Tw_-^{-1})<\mu(T).
+\]
+\end{corollary}
+\begin{proof}
+Equation~\eqref{eq:stationary} gives the averaging identity in
+Lemma~\ref{lem:averaging} with $L=n-2$: after collecting equal powers
+in~\eqref{eq:J}, each exponent between $0$ and $n-2$ has a positive coefficient.
+Since $D\geq1$, the length bound is $L+n-D\leq2n-3$.
+\end{proof}
+
+\subsection{Weighted extension}
+\begin{proposition}\label{prop:extension}
+We have
+\[
+ \rt(A)\leq(2n-3)\bigl(s(p-1)+rq\bigr)=O(sn^2).
+\]
+If $r=s$, then $\rt(A)\leq(n-1)(2n-3)$.
+\end{proposition}
+\begin{proof}
+Start with a singleton in $C_1$, of weight $s$. Whenever the current subset is a
+proper subset of $Q$, apply the inverse of a weighted extending word from
+Corollary~\ref{cor:decrease}. Each step increases its weight by at least one.
+Since the total weight is $sp+rq$, after at most $sp+rq-s$ steps the entire
+state set is obtained. Concatenating the extending words in reverse order gives
+a reset word, proving the first inequality. If $r=s$, weighted extension is
+equivalent to ordinary extension, so at most $n-1$ steps are required.
+\end{proof}
+
+\subsection{Weighted avoidance}
+Put $\rho=s/r\geq1$. We next show that small subsets can be avoided at a cost
+depending on $\rho$ rather than on the absolute magnitude of the weights.
+\begin{lemma}\label{lem:avoid}
+For every proper subset $T\subsetneq Q$ of cardinality $k\geq1$,
+\[
+ \av(T)\leq(2n-3)\bigl((k+1)(\lfloor\rho k\rfloor+1)-1\bigr).
+\]
+In particular, $\av(T)\leq 8\rho nk^2$.
+\end{lemma}
+\begin{proof}
+Start with $T_0=T$. For every nonempty current subset $T_i$, choose a weighted
+decreasing word $v_{i+1}$ of length at most $2n-3$ by
+Corollary~\ref{cor:decrease}, and put $T_{i+1}=T_iv_{i+1}^{-1}$. Each step
+strictly decreases $\mu$. Since $\mu(T_0)<\mu(Q)$, no intermediate subset is
+equal to $Q$, so the corollary applies until the empty set is obtained.
+
+For each intermediate subset $T_i$, write $c_i=|T_i\cap C_1|$ and
+$d_i=|T_i\cap C_2|$. Since $\mu(T_i)\leq\mu(T_0)\leq sk$, we have
+\[
+ sc_i+rd_i\leq sk.
+\]
+In particular, $0\leq c_i\leq k$ and $0\leq d_i\leq\lfloor\rho k\rfloor$. There
+are at most $(k+1)(\lfloor\rho k\rfloor+1)$ possible pairs $(c_i,d_i)$. A pair
+cannot occur twice because the weight, determined by that pair, strictly
+decreases at every step. Hence the empty set is reached in at most
+$(k+1)(\lfloor\rho k\rfloor+1)-1$ steps.
+
+If $T_\ell=\varnothing$, then $T(v_\ell\cdots v_1)^{-1}=\varnothing$. Thus
+$v_\ell\cdots v_1$ avoids $T$, giving the first bound. Finally, $k+1\leq2k$,
+$\lfloor\rho k\rfloor+1\leq2\rho k$, and $2n-3\leq2n$, giving the second bound.
+\end{proof}
+
+The preceding lemma does not require the cardinalities of the intermediate
+subsets to be nonincreasing. This is the reason it applies to arbitrary ranks of
+$b$. For comparison, if $h=s-r>0$ and $hk\leq r$, we can recover a sharper
+avoidance estimate by using the particular form of the weights.
+\begin{proposition}\label{prop:lex}
+Suppose that $h=s-r>0$ and that $1\leq k\leq r/h$. Then every $k$-element subset
+$T$ admits an avoiding word of length at most $(2n-3)k(k+3)/2$.
+\end{proposition}
+\begin{proof}
+By~\eqref{eq:weights}, $\mu(T)=r|T|+h|T\cap C_1|$. Suppose a weighted decreasing
+word sends the current subset $U$, of cardinality $t\leq k$, to the preimage
+$U'$. If $|U'|\geq t+1$, then
+\[
+ \mu(U')\geq r(t+1)\geq rt+ht\geq\mu(U),
+\]
+a contradiction. Thus $|U'|\leq |U|$. If $|U'|=|U|$, then
+$|U'\cap C_1|<|U\cap C_1|$, since the weight strictly decreases. Consequently
+the pair $(|U|,|U\cap C_1|)$ strictly decreases in lexicographic order. At a
+given cardinality $t$ there are at most $t+1$ steps before the cardinality
+decreases. The total number of steps until the empty set is reached is at most
+$\sum_{t=1}^k(t+1)=k(k+3)/2$. Each step costs at most $2n-3$ letters by
+Corollary~\ref{cor:decrease}. Concatenating in reverse order gives the claimed
+avoiding word.
+\end{proof}
+
+\subsection{Rank reduction by avoiding preimages}
+\begin{lemma}\label{lem:reduce}
+Let $v$ be a word of rank $R>1$. There exists a word $u$ of length at most
+$8\rho n^3/R^2$ such that $\rank(uv)<R$.
+\end{lemma}
+\begin{proof}
+The nonempty preimages $zv^{-1}$, for $z\in Qv$, form a partition of $Q$ into
+$R$ subsets. Choose a state $z\in Qv$ for which $T=zv^{-1}$ has cardinality at
+most $\lfloor n/R\rfloor$. Since $R>1$, $T$ is a nonempty proper subset of $Q$.
+By Lemma~\ref{lem:avoid}, there exists a word $u$ avoiding $T$ such that
+\[
+ |u|\leq 8\rho n|T|^2\leq \frac{8\rho n^3}{R^2}.
+\]
+Since $Qu\cap T=\varnothing$, we have $z\notin Quv$. On the other hand,
+$Quv\subseteq Qv$. Consequently, $Quv\subsetneq Qv$ and $\rank(uv)<R$.
+\end{proof}
+
+\begin{proposition}\label{prop:rank}
+For every integer $R_0$ satisfying $1\leq R_0\leq m$, there exists a word of
+rank at most $R_0$ and length at most
+\[
+ 1+8\rho n^3\sum_{R=R_0+1}^{m}\frac{1}{R^2}
+ \leq 1+8\rho n^3\left(\frac{1}{R_0}-\frac{1}{m}\right).
+\]
+\end{proposition}
+\begin{proof}
+Start with $v=b$, of rank $m$. Whenever $\rank(v)=R>R_0$, use
+Lemma~\ref{lem:reduce} to prepend a word $u$ of length at most $8\rho n^3/R^2$
+and replace $v$ by $uv$. Since the ranks strictly decrease, every integer rank
+is encountered at most once. Summing the costs gives the first inequality; the
+second follows by comparing the sum with the integral of $x^{-2}$ from $R_0$ to
+$m$.
+\end{proof}
+
+\subsection{Proof of the main bound}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Proposition~\ref{prop:extension}, $\rt(A)=O(sn^2)$. Applying $b$ and then
+using Lemma~\ref{lem:pair} gives
+\[
+ \rt(A)\leq1+(m-1)\binom n2=O(mn^2).
+\]
+It remains to prove the crossing-ratio estimate. Set
+$R_0=\min\{m,\lceil\sqrt{\rho n}\rceil\}$. By Proposition~\ref{prop:rank} and
+Lemma~\ref{lem:pair},
+\begin{equation}\label{eq:tradeoff}
+ \rt(A)\leq 1+8\rho n^3\left(\frac{1}{R_0}-\frac{1}{m}\right)
+                 +(R_0-1)\binom n2.
+\end{equation}
+If $R_0=m$, applying $b$ and pair compression already gives
+$\rt(A)=O(n^2\sqrt{\rho n})$. Otherwise, $R_0=\lceil\sqrt{\rho n}\rceil$, and
+dropping the negative term in~\eqref{eq:tradeoff} yields
+\[
+ \rt(A)=O\left(\frac{\rho n^3}{R_0}+n^2R_0\right)
+       =O(n^{5/2}\sqrt{\rho}).
+\]
+Combining the three bounds and recalling $\rho=s/r$ proves the theorem. The
+balanced case follows directly from Proposition~\ref{prop:extension}.
+\end{proof}
+
+\section{Consequences for the rank deficiency}
+Let $d=n-\rank(b)$ denote the rank deficiency of $b$ and let $h=s-r$. For a
+state $z\in Q$, put $\Delta(z)=|zb^{-1}|-1$. Exactly $d$ states satisfy
+$\Delta(z)=-1$, and the positive values of $\Delta(z)$ sum to $d$. Moreover,
+\begin{equation}\label{eq:imbalance}
+ h=s-r=|C_1b^{-1}|-|C_1|=\sum_{z\in C_1}\Delta(z).
+\end{equation}
+In particular, $0\leq h\leq d$. Since $r\geq1$, we have $s/r=1+h/r\leq1+h$.
+
+\begin{corollary}\label{cor:deficiency}
+Under the assumptions of Theorem~\ref{thm:main},
+\[
+ \rt(A)=O\bigl(n^{5/2}\sqrt{1+h}\bigr)
+       =O\bigl(n^{5/2}\sqrt d\bigr).
+\]
+In particular, the bound is subcubic whenever $d=o(n)$ or $h=o(n)$. For every
+fixed positive rank deficiency, the bound is $O(n^{5/2})$.
+\end{corollary}
+\begin{proof}
+The first bound follows from Theorem~\ref{thm:main} and $s/r\leq1+h$. Since the
+automaton is synchronizing and $a$ is a permutation, $b$ cannot be a
+permutation, so $d\geq1$. Thus $1+h\leq 1+d\leq2d$, giving the second bound.
+\end{proof}
+
+\begin{corollary}\label{cor:rankone}
+Every strongly connected synchronizing binary automaton with a two-cycle
+permutation letter and a second letter of rank $n-1$ has reset threshold
+$O(n^{5/2})$.
+\end{corollary}
+\begin{proof}
+Apply Corollary~\ref{cor:deficiency} with $d=1$.
+\end{proof}
+
+\subsection{Defective image states in the same cycle}
+We now return to the rank-$(n-1)$ case. Then there are unique states $x,y$ such
+that $|xb^{-1}|=2$ and $|yb^{-1}|=0$, respectively, and all other states have
+exactly one preimage. If $x,y$ belong to the same cycle of $a$, then $h=0$
+by~\eqref{eq:imbalance}, and a quadratic bound follows from
+Theorem~\ref{thm:main}. The following proposition gives a stronger estimate in
+this case and does not require $a$ to consist of only two cycles.
+\begin{proposition}\label{prop:samecycle}
+Let $A=(Q,\{a,b\},\delta)$ be a synchronizing automaton, where $a$ is a
+permutation and $\rank(b)=n-1$. Suppose that the two defective image states
+$x,y$ of $b$ belong to the same cycle of $a$, of length $p$. Let $xa^j=y$, where
+$1\leq j<p$, and let $g=\gcd(p,j)$. Then
+\[
+ \rt(A)\leq 1+(n-2)(n+g-1).
+\]
+In particular, if $g=1$, then $\rt(A)\leq(n-1)^2$.
+\end{proposition}
+\begin{proof}
+Use the all-ones row vector $\lambda=\one$ in Lemma~\ref{lem:averaging}. Since
+$a$ is a permutation, $\lambda[a]=\lambda$. Also,
+$d=\lambda[b]-\lambda=e_x-e_y$. As $x,y$ belong to the same cycle,
+\[
+ \sum_{i=0}^{p-1}d[a^i]=\sum_{i=0}^{p-1}(e_{xa^i}-e_{ya^i})=0.
+\]
+Thus Lemma~\ref{lem:averaging} applies with $L=p-1$. The differences
+$e_{xa^i}-e_{ya^i}$ correspond to the edges of an undirected graph on the $p$
+states of the cycle, in which vertices differing by $j$ modulo $p$ are adjacent.
+This graph has $g$ connected components. On each component, the edge differences
+span the zero-sum subspace on that component (for example, differences along
+paths generate differences between arbitrary vertices of the component). Hence
+$D=p-g$. It follows that every nonempty proper subset of $Q$ is extendable by a
+word of length at most $(p-1)+n-(p-g)=n+g-1$.
+
+Starting from $\{x\}$, a single application of $b^{-1}$ gives a two-element
+subset. At most $n-2$ further extensions are necessary to obtain $Q$. This
+proves the bound. If $g=1$, it becomes $1+n(n-2)=(n-1)^2$.
+\end{proof}
+
+\section{Discussion}
+Theorem~\ref{thm:main} provides bounds in terms of three parameters: the rank
+$m$ of the second letter and the two crossing counts $r,s$. For example, since
+$s\leq n$, the crossing-ratio estimate is at most $O(n^3/\sqrt r)$. It is
+therefore subcubic for any family of automata in which $r\to\infty$. The bounds
+in terms of $m$ and $s$ are subcubic whenever either parameter is $o(n)$.
+Corollary~\ref{cor:deficiency} additionally gives a subcubic estimate for
+sublinear rank deficiency or crossing imbalance.
+
+These estimates do not establish a uniform subcubic bound for the whole class of
+binary synchronizing automata having a two-cycle permutation letter. The regime
+not covered by the displayed asymptotic improvements includes families for which
+$m=\Theta(n)$, $s=\Theta(n)$ and $r=O(1)$. In that regime the stationary weights
+used here can be highly asymmetric. Improving the avoidance or compression
+arguments for such automata, or finding another useful potential, remains a
+direction for further investigation.
+
+
+\printbibliography
+\end{document}

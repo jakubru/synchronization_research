@@ -1,0 +1,7 @@
+# Keep LaTeX sources, bibliographies, and PDFs visible to Git.
+*
+!*/
+!/.gitignore
+!*.tex
+!*.bib
+!*.pdf
