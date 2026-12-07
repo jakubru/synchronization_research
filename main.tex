@@ -115,6 +115,19 @@ cardinality at least by one in each step, proving the bound.
 \end{proof}
 
 \section{A weighted averaging lemma}
+A reset word guarantees that some preimage of a nonempty proper subset $S$
+has weighted cardinality different from $\mu(S)$. A dimension argument and a
+shortest-word choice then give a short suffix $v$ with $\mu(Sv^{-1})=\mu(S)$
+such that at least one word $ba^iv$ changes the weighted cardinality. The
+averaging identity makes the mean over these words equal to $\mu(S)$, so
+some $ba^iv$ increases the weighted cardinality and some decreases it.
+
+Steinberg uses the same combination of a dimension argument and an invariant
+average to increase the preimage count $|Sw^{-1}\cap R|$ for a designated set
+of states $R$~\cite[proof of the Averaging Lemma]{Steinberg}. Here the positive
+row vector $\lambda$ supplies the state weights, and we use decreases in
+weighted cardinality to construct avoiding words.
+
 \begin{lemma}\label{lem:averaging}
 Let $A=(Q,\{a,b\},\delta)$ be a synchronizing automaton with $n\geq2$ states.
 Suppose that a positive row vector $\lambda$ satisfies $\lambda[a]=\lambda$. Set
@@ -246,49 +259,57 @@ This gives
 \begin{equation}\label{eq:weights}
  \mu(T)=s|T\cap C_1|+r|T\cap C_2|.
 \end{equation}
-Since $a$ preserves both cycles, $\lambda[a]=\lambda$. Consider the matrix
-\begin{equation}\label{eq:J}
- J=\frac{1}{pq}\left(\sum_{i=0}^{p-1}[a^i]\right)
-                   \left(\sum_{j=0}^{q-1}[a^j]\right)
-   =\frac{1}{pq}\sum_{i=0}^{p-1}\sum_{j=0}^{q-1}[a^{i+j}].
-\end{equation}
-For any row vector $u$, the vector $uJ$ is obtained by replacing the coordinates
-of $u$ in each cycle by their average within that cycle. Indeed, the first
-normalized sum averages the coordinates on $C_1$ and the second on $C_2$. The
-two sums commute and fix vectors that are constant on each cycle. Applying
-Lemma~\ref{lem:coordinate-sum} to the restrictions of the powers of $a$ shows
-that each average preserves the coordinate sum on each cycle.
-
-The sum of the coordinates of $\lambda[b]$ indexed by $C_1$ is
+Since $a$ preserves both cycles, $\lambda[a]=\lambda$. After applying $b$,
+the total weight on $C_1$ is
 \[
  \sum_{z\in C_1}(\lambda[b])_z=\mu(C_1b^{-1})=s(p-r)+rs=sp=\mu(C_1).
 \]
 By Lemma~\ref{lem:coordinate-sum}, the coordinate sum of $\lambda[b]$ is
-$\mu(Q)=sp+rq$, so the sum over $C_2$ is $rq=\mu(C_2)$. It follows that
-\begin{equation}\label{eq:stationary}
- \lambda[b]J=\lambda,\qquad (\lambda[b]-\lambda)J=0.
+$\mu(Q)=sp+rq$, so the sum over $C_2$ is $rq=\mu(C_2)$.
+
+Now apply two independent rotations. Choose $I$ uniformly from
+$\{0,\ldots,p-1\}$ and $K$ uniformly from $\{0,\ldots,q-1\}$, and put
+$W=a^{I+K}$. On $C_1$, the first rotation $a^I$ sends each starting state to
+a uniform destination, and $a^K$ preserves that distribution. On $C_2$, the
+second rotation gives a uniform destination for every outcome of the first.
+Thus, for $z\in C_j$, the expected weight arriving at $z$ after $bW$ is
+\begin{equation}\label{eq:cycle-average}
+ \mathbb E\bigl[(\lambda[bW])_z\bigr]
+ =\frac{1}{|C_j|}\sum_{x\in C_j}(\lambda[b])_x
+ =\frac{\mu(C_j)}{|C_j|}=\lambda_z.
 \end{equation}
-Equivalently, if $I$ and $K$ are independent uniform random variables on
-$\{0,\ldots,p-1\}$ and $\{0,\ldots,q-1\}$, respectively, then for every
-$T\subseteq Q$,
-\[
- \mathbb E\bigl[\mu(T(ba^{I+K})^{-1})\bigr]=\mu(T).
-\]
-It is important that the longest power of $a$ in~\eqref{eq:J} has length
-$p+q-2=n-2$, rather than $\operatorname{lcm}(p,q)-1$.
+Summing over $z\in T$ gives, for every $T\subseteq Q$,
+\begin{equation}\label{eq:stationary}
+ \mathbb E\bigl[\mu(T(bW)^{-1})\bigr]=\mu(T).
+\end{equation}
+Every realization of $W$ has length at most $(p-1)+(q-1)=n-2$.
 
 \begin{corollary}\label{cor:decrease}
-For every nonempty proper subset $T\subsetneq Q$, there exist words $w_+,w_-$,
-both of length at most $2n-3$, such that
+The averaging identity~\eqref{eq:average} holds with $L=n-2$ and
+\[
+ \alpha_i=\Pr(I+K=i)=\frac{\min\{i+1,p,q,n-1-i\}}{pq},
+ \qquad 0\leq i\leq n-2.
+\]
+Consequently, for every nonempty proper subset $T\subsetneq Q$, there exist
+words $w_+,w_-$, both of length at most $2n-3$, such that
 \[
  \mu(Tw_+^{-1})>\mu(T),\qquad \mu(Tw_-^{-1})<\mu(T).
 \]
 \end{corollary}
 \begin{proof}
-Equation~\eqref{eq:stationary} gives the averaging identity in
-Lemma~\ref{lem:averaging} with $L=n-2$: after collecting equal powers
-in~\eqref{eq:J}, each exponent between $0$ and $n-2$ has a positive coefficient.
-Since $D\geq1$, the length bound is $L+n-D\leq2n-3$.
+Each possible pair $(I,K)$ has probability $1/(pq)$. The pairs with sum $i$
+are $(j,i-j)$ for $\max\{0,i-q+1\}\leq j\leq\min\{p-1,i\}$. Counting them
+gives the displayed formula. Each exponent occurs, and the counts sum to $pq$,
+so the $\alpha_i$ are positive and sum to one. Since $\lambda[a^i]=\lambda$
+for every $i$, we obtain for $d=\lambda[b]-\lambda$
+\[
+ \sum_{i=0}^{n-2}\alpha_i d[a^i]
+ =\sum_{i=0}^{n-2}\alpha_i\lambda[ba^i]-\lambda
+ =\mathbb E\bigl[\lambda[bW]\bigr]-\lambda=0,
+\]
+where the last equality follows from~\eqref{eq:cycle-average}.
+Lemma~\ref{lem:averaging} gives the length bound $L+n-D\leq 2n-3$ since
+$D\geq1$.
 \end{proof}
 
 \subsection{Weighted extension}
