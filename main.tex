@@ -27,12 +27,12 @@ induces a permutation consisting of exactly two cycles. Let $r$ and $s$, with
 $1\leq r\leq s$, be the numbers of transitions induced by the other letter from
 one cycle to the other in the respective directions, and let $m$ be its rank. By
 combining weighted averaging with avoiding words and an amortized rank-reduction
-argument, we obtain an upper bound of $O(n^2\min\{m,s,\sqrt{ns/r}\})$ on the
-reset threshold. In particular, the bound is subcubic whenever $r$ tends to
+argument, we obtain an upper bound of $O(n^2\min\{m,s/g,\sqrt{ns/r}\})$ on the
+reset threshold, where $g=\gcd(r,s)$. The bound is subcubic whenever $r$ tends to
 infinity, and is $O(n^{5/2})$ if $s/r$ is bounded. An immediate consequence is
 an $O(n^{5/2})$ bound when the second letter has rank $n-1$. We also obtain a
-quadratic bound when $r=s$, and the \v{C}ern\'y bound for a particular
-configuration of the defective image states of a rank-$(n-1)$ letter.
+quadratic bound for every fixed ratio $s/r$, and the \v{C}ern\'y bound for a
+particular configuration of the defective image states of a rank-$(n-1)$ letter.
 \end{abstract}
 
 \section{Introduction}
@@ -233,11 +233,12 @@ Strong connectivity implies $r,s\geq1$. By interchanging the cycles if
 necessary, assume $r\leq s$. Let $m=\rank(b)$.
 
 \begin{theorem}\label{thm:main}
-Under the above assumptions,
+Under the above assumptions, let $g=\gcd(r,s)$. Then
 \[
- \boxed{\rt(A)=O\left(n^2\min\left\{m,s,\sqrt{\frac{ns}{r}}\right\}\right).}
+ \boxed{\rt(A)=O\left(n^2\min\left\{m,\frac{s}{g},\sqrt{\frac{ns}{r}}\right\}\right).}
 \]
-The implied constant is absolute. In particular, if $r=s$, then $\rt(A)=O(n^2)$.
+The implied constant is absolute. In particular, $\rt(A)=O(n^2)$ for every
+fixed ratio $s/r$.
 \end{theorem}
 
 \subsection{The choice of weights}
@@ -259,30 +260,8 @@ This gives
 \begin{equation}\label{eq:weights}
  \mu(T)=s|T\cap C_1|+r|T\cap C_2|.
 \end{equation}
-Since $a$ preserves both cycles, $\lambda[a]=\lambda$. After applying $b$,
-the total weight on $C_1$ is
-\[
- \sum_{z\in C_1}(\lambda[b])_z=\mu(C_1b^{-1})=s(p-r)+rs=sp=\mu(C_1).
-\]
-By Lemma~\ref{lem:coordinate-sum}, the coordinate sum of $\lambda[b]$ is
-$\mu(Q)=sp+rq$, so the sum over $C_2$ is $rq=\mu(C_2)$.
-
-Now apply two independent rotations. Choose $I$ uniformly from
-$\{0,\ldots,p-1\}$ and $K$ uniformly from $\{0,\ldots,q-1\}$, and put
-$W=a^{I+K}$. On $C_1$, the first rotation $a^I$ sends each starting state to
-a uniform destination, and $a^K$ preserves that distribution. On $C_2$, the
-second rotation gives a uniform destination for every outcome of the first.
-Thus, for $z\in C_j$, the expected weight arriving at $z$ after $bW$ is
-\begin{equation}\label{eq:cycle-average}
- \mathbb E\bigl[(\lambda[bW])_z\bigr]
- =\frac{1}{|C_j|}\sum_{x\in C_j}(\lambda[b])_x
- =\frac{\mu(C_j)}{|C_j|}=\lambda_z.
-\end{equation}
-Summing over $z\in T$ gives, for every $T\subseteq Q$,
-\begin{equation}\label{eq:stationary}
- \mathbb E\bigl[\mu(T(bW)^{-1})\bigr]=\mu(T).
-\end{equation}
-Every realization of $W$ has length at most $(p-1)+(q-1)=n-2$.
+Choose independent integers $I$ and $K$ uniformly from $\{0,\ldots,p-1\}$ and
+$\{0,\ldots,q-1\}$, respectively.
 
 \begin{corollary}\label{cor:decrease}
 The averaging identity~\eqref{eq:average} holds with $L=n-2$ and
@@ -297,38 +276,79 @@ words $w_+,w_-$, both of length at most $2n-3$, such that
 \]
 \end{corollary}
 \begin{proof}
-Each possible pair $(I,K)$ has probability $1/(pq)$. The pairs with sum $i$
-are $(j,i-j)$ for $\max\{0,i-q+1\}\leq j\leq\min\{p-1,i\}$. Counting them
-gives the displayed formula. Each exponent occurs, and the counts sum to $pq$,
-so the $\alpha_i$ are positive and sum to one. Since $\lambda[a^i]=\lambda$
-for every $i$, we obtain for $d=\lambda[b]-\lambda$
+Put $d=\lambda[b]-\lambda$ and $S=C_1b^{-1}$. The row vector
+$u=\sum_{x\in S}\lambda_x e_x$ agrees with $\lambda$ on $S$ and is zero
+elsewhere. Since $xb\in C_1$ exactly when $x\in S$, the vector $u[b]$
+agrees with $\lambda[b]$ on $C_1$ and is zero on $C_2$. Applying
+Lemma~\ref{lem:coordinate-sum} to the vector $u$ and the word $w=b$ gives
+\[
+ \sum_{z\in C_1}(\lambda[b])_z
+ =\sum_{z\in Q}(u[b])_z
+ =\sum_{x\in Q}u_x=\mu(S).
+\]
+The set $S$ contains $p-r$ states of $C_1$ and $s$ states of $C_2$, so
+\[
+ \sum_{z\in C_1}d_z=\mu(S)-\mu(C_1)=s(p-r)+rs-sp=0.
+\]
+Applying the lemma to $\lambda$ and the same word $b$ gives
+$\sum_{z\in Q}d_z=0$. Subtracting the sum over $C_1$ gives
+$\sum_{z\in C_2}d_z=0$.
+
+Each pair $(j,k)$ of values of $(I,K)$ has probability $1/(pq)$. Those with
+$j+k=i$ have $\max\{0,i-q+1\}\leq j\leq\min\{p-1,i\}$, giving the stated
+coefficients. Every sum from $0$ to $n-2$ occurs, so all coefficients are
+positive and they sum to one. For fixed $k$, as $j$ varies, each coordinate
+of $d[a^{j+k}]$ on $C_1$ takes each entry of $d$ on that cycle once. The
+same holds on $C_2$ when $j$ is fixed and $k$ varies. Thus the two zero
+cycle sums give
 \[
  \sum_{i=0}^{n-2}\alpha_i d[a^i]
- =\sum_{i=0}^{n-2}\alpha_i\lambda[ba^i]-\lambda
- =\mathbb E\bigl[\lambda[bW]\bigr]-\lambda=0,
+ =\frac{1}{pq}\sum_{j=0}^{p-1}\sum_{k=0}^{q-1}d[a^{j+k}]=0.
 \]
-where the last equality follows from~\eqref{eq:cycle-average}.
-Lemma~\ref{lem:averaging} gives the length bound $L+n-D\leq 2n-3$ since
-$D\geq1$.
+Since $\lambda[a]=\lambda$ and $D\geq1$, Lemma~\ref{lem:averaging} gives
+the length bound $L+n-D\leq 2n-3$.
 \end{proof}
 
 \subsection{Weighted extension}
 \begin{proposition}\label{prop:extension}
-We have
+Let $r'=r/\gcd(r,s)$ and $s'=s/\gcd(r,s)$. Then
 \[
- \rt(A)\leq(2n-3)\bigl(s(p-1)+rq\bigr)=O(sn^2).
+ \rt(A)\leq(2n-3)\left(s'p+r'q-(r'-1)(s'-1)
+                        -\left\lceil s'/r'\right\rceil\right).
 \]
+In particular, $\rt(A)=O(s'n^2)$.
 If $r=s$, then $\rt(A)\leq(n-1)(2n-3)$.
 \end{proposition}
 \begin{proof}
-Start with $\{z\}$ for some $z\in C_1$, so $\mu(\{z\})=s$. Whenever the current
-subset is a proper subset of $Q$, apply the inverse of a weighted extending word
-from Corollary~\ref{cor:decrease}. Each step increases $\mu$ by at least one.
-Since $\mu(Q)=sp+rq$, after at most $sp+rq-s$ steps the entire state set is
-obtained. Concatenating the extending words in reverse order gives a reset
-word, proving the first inequality. If $r=s$, weighted extension is equivalent
-to ordinary extension, so at most $n-1$ steps are required.
+Divide all weights by $\gcd(r,s)$. Start from a singleton in $C_1$, of
+normalized weight $s'$. While the current subset is proper,
+Corollary~\ref{cor:decrease} gives a preimage of strictly larger weight at
+a cost of at most $2n-3$ letters. We count the distinct subset weights
+above $s'$, as in the
+extension argument of Berlinkov and Szyku{\l}a~\cite{BerlinkovSzykula}.
+
+A subset with $x$ states in $C_1$ and $y$ in $C_2$ has weight $s'x+r'y$,
+where $0\leq x\leq p$ and $0\leq y\leq q$. Since $r',s'$ are coprime,
+two pairs give the same weight exactly when their difference is an integer
+multiple of $(r',-s')$. For each weight, take the pair with smallest $x$.
+These pairs are exactly those with $x<r'$ or $y>q-s'$, since otherwise
+$(x-r',y+s')$ gives the same weight. As $r'\leq p$ and $s'\leq q$, their
+number is
+\[
+ r'(q+1)+(p+1-r')s'=s'p+r'q+1-(r'-1)(s'-1).
+\]
+The weights strictly below $s'$ are the multiples of $r'$ from $0$ up to
+but excluding $s'$. Subtracting these $\lceil s'/r'\rceil$ weights and the
+starting weight $s'$ gives the claimed step bound. The extensions reach $Q$,
+and their concatenation in reverse order resets the automaton.
 \end{proof}
+
+When $s=r+1$, the normalized weight after division by $r$ is
+$|T|+|T\cap C_1|/r$. At fixed cardinality, moving one state from $C_2$ to
+$C_1$ increases this weight by $1/r$. The step bound in
+Proposition~\ref{prop:extension} is then $s(p-1)+rq-(r-1)^2$. For example,
+when $p=q=2r$ there are $3r^2+3r-2$ distinct weights above the starting
+weight. A particular extension sequence can visit fewer of them.
 
 \subsection{Weighted avoidance}
 Put $\rho=s/r\geq1$. We next show that small subsets can be avoided at a cost
@@ -424,7 +444,8 @@ $m$.
 
 \subsection{Proof of the main bound}
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-By Proposition~\ref{prop:extension}, $\rt(A)=O(sn^2)$. Applying $b$ and then
+By Proposition~\ref{prop:extension}, $\rt(A)=O((s/g)n^2)$, where
+$g=\gcd(r,s)$. Applying $b$ and then
 using Lemma~\ref{lem:pair} gives
 \[
  \rt(A)\leq1+(m-1)\binom n2=O(mn^2).
@@ -443,8 +464,7 @@ dropping the negative term in~\eqref{eq:tradeoff} yields
  \rt(A)=O\left(\frac{\rho n^3}{R_0}+n^2R_0\right)
        =O(n^{5/2}\sqrt{\rho}).
 \]
-Combining the three bounds and recalling $\rho=s/r$ proves the theorem. The
-balanced case follows directly from Proposition~\ref{prop:extension}.
+Combining the three bounds and recalling $\rho=s/r$ proves the theorem.
 \end{proof}
 
 \section{Consequences for the rank deficiency}
@@ -525,7 +545,7 @@ Theorem~\ref{thm:main} provides bounds in terms of three parameters: the rank
 $m$ of the second letter and the two crossing counts $r,s$. For example, since
 $s\leq n$, the crossing-ratio estimate is at most $O(n^3/\sqrt r)$. It is
 therefore subcubic for any family of automata in which $r\to\infty$. The bounds
-in terms of $m$ and $s$ are subcubic whenever either parameter is $o(n)$.
+in terms of $m$ and $s/\gcd(r,s)$ are subcubic whenever either is $o(n)$.
 Corollary~\ref{cor:deficiency} additionally gives a subcubic estimate for
 sublinear rank deficiency or crossing imbalance.
 
