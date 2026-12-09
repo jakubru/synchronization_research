@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reset Thresholds of Synchronizing Automata with Two-Cycle Permutations</title>
+  <meta name="author" content="Jakub Ruszil">
+  <meta name="description" content="Jakub Ruszil studies upper bounds on reset thresholds for binary synchronizing automata with a two-cycle permutation letter, using weighted averaging and rank reduction.">
+  <meta name="citation_title" content="Reset Thresholds of Synchronizing Automata with Two-Cycle Permutations">
+  <meta name="citation_author" content="Ruszil, Jakub">
+  <meta name="citation_pdf_url" content="https://jakubru.github.io/synchronization_research/main.pdf">
+  <link rel="canonical" href="https://jakubru.github.io/synchronization_research/">
+  <style>
+    :root { color: #242321; background: #faf9f6; font-family: "STIX Two Text", Georgia, serif; }
+    main { max-width: 43rem; margin: clamp(2.5rem, 8vw, 6rem) auto; padding: 0 1.25rem; }
+    h1 { font-size: clamp(2.1rem, 5vw, 3.35rem); line-height: 1.1; font-weight: normal; margin: .45em 0; }
+    h2 { font-size: 1.4rem; margin: 1.8em 0 .45em; }
+    p { font-size: 1.125rem; line-height: 1.65; margin: .5em 0; }
+    .status, nav { font-family: "Source Sans 3", system-ui, sans-serif; font-size: .95rem; }
+    nav { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin: 1.5rem 0; }
+    a { color: #174e67; text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="status">Working paper</p>
+      <h1>Reset Thresholds of Synchronizing Automata with Two-Cycle Permutations</h1>
+      <p>Jakub Ruszil</p>
+    </header>
+    <nav aria-label="Paper links">
+      <a href="main.pdf">Read the paper (PDF)</a>
+      <a href="https://github.com/jakubru/synchronization_research">Source on GitHub</a>
+    </nav>
+    <h2>Abstract</h2>
+    <p>
+      We consider strongly connected binary synchronizing automata in which one letter
+      induces a permutation consisting of exactly two cycles. Let <var>r</var> and
+      <var>s</var>, with 1 ≤ <var>r</var> ≤ <var>s</var>, be the numbers of transitions
+      induced by the other letter from one cycle to the other in the respective directions,
+      and let <var>m</var> be its rank. By combining weighted averaging with avoiding
+      words and an amortized rank-reduction argument, we obtain an upper bound of
+      <var>O</var>(<var>n</var><sup>2</sup> min{<var>m</var>, <var>s</var>/<var>g</var>, √(<var>ns</var>/<var>r</var>)})
+      on the reset threshold, where <var>g</var> = gcd(<var>r</var>, <var>s</var>).
+      The bound is subcubic whenever <var>r</var> tends to infinity, and is
+      <var>O</var>(<var>n</var><sup>5/2</sup>) if <var>s</var>/<var>r</var> is bounded.
+      An immediate consequence is an <var>O</var>(<var>n</var><sup>5/2</sup>) bound when
+      the second letter has rank <var>n</var> − 1. We also obtain a quadratic bound for
+      every fixed ratio <var>s</var>/<var>r</var>, and the Černý bound for a particular
+      configuration of the defective image states of a rank-(<var>n</var> − 1) letter.
+    </p>
+  </main>
+</body>
+</html>

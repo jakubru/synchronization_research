@@ -1,7 +1,8 @@
-# Keep LaTeX sources, bibliographies, and PDFs visible to Git.
+# Track the manuscript, bibliography, PDFs, and the paper's landing page.
 *
 !*/
 !/.gitignore
+!/index.html
 !*.tex
 !*.bib
 !*.pdf
