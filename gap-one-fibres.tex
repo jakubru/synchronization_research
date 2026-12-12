@@ -1,0 +1,352 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\rt}{\operatorname{rt}}
+\newcommand{\rank}{\operatorname{rank}}
+\title{Fibre counts and short words in the case \(r=s+1\)}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+Let \(a,b\) act on the right on a finite set \(Q\) of size \(n\).
+Assume the automaton is strongly connected and synchronizing, and \(a\)
+has two cycles \(A,B\) of lengths \(p,q\).
+Label the cycles so that \(r=s+1\), where \(r\) states of \(A\) go to
+\(B\) under \(b\) and \(s\) states of \(B\) go to \(A\).
+For \(z\in Q\), define
+\[
+ u_z=|\{x\in A:xb=z\}|,\qquad v_z=|\{x\in B:xb=z\}|,\qquad
+ h_z=\begin{cases}-1&z\in A,\\1&z\in B.\end{cases}
+\]
+Thus \(v_z-u_z\) records the difference between the two contributions
+to the fibre of \(z\). Set
+\[
+ K_c=\sum_{z\in Q}|c h_z+v_z-u_z|\quad(c=0,1).
+\]
+
+\begin{theorem}
+For each \(c\in\{0,1\}\),
+\[
+ \rt\le 1+(3n-4)\bigl(((c+1)n+1)(K_c+1)-1\bigr).
+\]
+In particular there is a uniform quadratic bound on every family with
+\(\min(K_0,K_1)\) bounded by a fixed constant.
+If \(K_0=0\), then \(\rt\le 1+(3n-4)(n/2-1)\).
+\end{theorem}
+
+Write \([w]\) for the transition matrix of a word \(w\),
+\(\one_S\) for the indicator column of \(S\), and \(\lambda\) for the row
+of weights \(s\) on \(A\) and \(s+1\) on \(B\). Let \(J=I+H\), where
+\(I,H\) are independent and uniform on \(\{0,\ldots,p-1\}\) and
+\(\{0,\ldots,q-1\}\), respectively. Then \(\Pi=\mathbb E[a^J]\),
+where the expectation is of transition matrices, averages each row
+within each cycle. The total on \(A\) after \(b\) is
+\(s(p-r)+(s+1)s=sp\). The total on \(Q\) is preserved. Hence
+\[
+ \lambda[a]=\lambda,\qquad \lambda[b]\Pi=\lambda.
+\]
+
+\begin{lemma}
+For every nonconstant real column \(g\) there is a word \(v\) of length
+at most \(2n-3\) such that \(\lambda[v]g>\lambda g\).
+\end{lemma}
+\begin{proof}
+Strong connectivity lets us follow a reset word by a word sending its
+image to a maximizer of \(g\). Since \(\lambda\) is positive, this
+increases \(\lambda g\). Choose a shortest word \(x\) changing
+\(\lambda g\) in either direction. Its first letter must be \(b\),
+since \(\lambda[a]=\lambda\). Write \(x=by\), put
+\(d=\lambda[b]-\lambda\), and note that \(d[y]g\ne0\).
+The span of \(d[w]\) for \(|w|\le j\) lies in the zero-sum subspace,
+of dimension \(n-1\). It starts in dimension one, and equality of
+successive spans implies invariance under both letters. Consequently
+the span for \(j=n-2\) contains all \(d[w]\).
+There is a shortest \(t\) with \(d[t]g\ne0\), of length at most
+\(\min(n-2,|y|)\). Then \(\lambda[t]g=\lambda g\) by minimality of \(x\).
+The quantities \(d[a^it]g\) average to zero over \(i=J\), since
+\(d\Pi=0\). The term \(i=0\) is nonzero and has positive probability.
+Some term is positive, giving \(\lambda[ba^it]g>\lambda g\).
+Here \(i\le n-2\), as required.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+Fix \(c\), and set \(T=(cI_n+[b])/(c+1)\), \(\eta=\lambda T\).
+Then \(\eta\Pi=\lambda\). The support \(R\) of \(\eta\) is \(Qb\) for
+\(c=0\) and \(Q\) for \(c=1\).
+Start with a singleton in \(R\). Suppose the current set \(S\) has
+\(0<\eta\one_S<\eta\one_Q\). We show that a word of length at most
+\(3n-4\) strictly raises its \(\eta\)-weight under preimage.
+
+Put \(g=T\one_S\). If \(g\) is nonconstant, the lemma gives \(v\)
+with \(\lambda[v]g>\lambda g\). Substituting \(\eta\Pi=\lambda\)
+on the left gives
+\[
+ \eta\Pi[v]T\one_S>\eta\one_S.
+\]
+The left side averages words \(a^i v b\), and also \(a^i v\) when
+\(c=1\). At least one of them raises the weight.
+
+For \(c=0\), a constant \(g=\one_{Sb^{-1}}\) would make \(S\) disjoint
+from \(R\) or make it contain \(R\), both excluded. For \(c=1\),
+a constant \(g\) must equal \(\one_Q/2\), since \(S\) is nonempty
+and proper. Thus \(Sb^{-1}=Q\setminus S\) and
+\(\eta\one_S=\eta\one_Q/2\). There is a word \(u\) of length at most
+\(n-1\) changing \(\eta\one_S\). Indeed, a reset word changes it.
+The spans of \(\eta[w]-\eta\) for \(|w|\le j\) start in dimension zero,
+lie in the zero-sum subspace and stabilize upon equality of successive
+spans. The last assertion follows from
+\((\eta[w]-\eta)[e]=(\eta[we]-\eta)-(\eta[e]-\eta)\) for either letter
+\(e\), with the case of equality at dimension zero immediate.
+The two values for \(u\) and \(ub\) sum to \(\eta\one_Q\), so one is
+strictly larger than \(\eta\one_S\).
+
+To count the possible weights, use \(2\lambda_z=2s+1+h_z\). Then
+\[
+ 2(c+1)\eta\one_S
+ =(2s+1)\bigl(c|S|+|Sb^{-1}|\bigr)
+   +\sum_{z\in S}(c h_z+v_z-u_z).
+\]
+The first integer in parentheses ranges from zero to \((c+1)n\).
+The last sum is an integer whose range has width at most \(K_c\),
+by summing its positive and negative coefficients separately.
+This proves the stated bound on the number of distinct weights.
+Successive strict increases reach full weight, at which point the
+preimage of the starting singleton contains \(R\).
+For \(R=Qb\), prepending \(b\) resets \(Q\).
+When \(K_0=0\), each nonempty fibre contains equally many inputs from
+each cycle. Its size is even and at least two. The positive weights
+are proportional to even integers from \(2\) to \(n\), so at most
+\(n/2-1\) increases suffice.
+\end{proof}
+
+\paragraph{A high-rank subcase.}
+Let \(d=n-\rank(b)\) and let \(e=n-r-s\) count states staying on
+their own cycle under \(b\). If \(m_z=u_z+v_z\) and \(e_z\) counts
+same-cycle inputs at \(z\), then
+\[
+ h_z+v_z-u_z=h_z(1-m_z+2e_z),\qquad
+ K_1\le 2d+2e.
+\]
+Indeed \(\sum_z|1-m_z|=2d\) and \(\sum_z e_z=e\).
+Thus bounded deficiency and a bounded number of same-cycle transitions
+suffice, even when \(s\) grows.
+
+\paragraph{A family outside both estimates.}
+Take two \(k\)-cycles \(A_i,B_i\) indexed modulo \(k\), with \(a\)
+increasing the index by one. For odd \(k\ge5\), let
+\(H=\{2,\ldots,1+\lfloor k/2\rfloor\}\).
+The letter \(b\) exchanges \(A_i,B_i\) for \(i\in H\), maps
+\(A_0\) to \(B_1\), and fixes every remaining state.
+Writing \(s=|H|\), we have \(r=s+1\) and \(\rank(b)=2k-1\).
+The \(2k-2\) singleton fibres each contribute one to \(K_0\).
+At each index outside \(H\cup\{0,1\}\), the two fixed states each
+contribute two to \(K_1\). Thus both parameters grow linearly in \(k\).
+
+Both crossings occur, so the two cycles communicate.
+The square \(b^2\) maps only \(A_0\) to \(B_1\) and fixes all other
+states. Its conjugates by powers of \(a\) give maps \(e_i\) sending
+only \(A_i\) to \(B_{i+1}\). Their product sends \(Q\) into \(B\).
+For \(h=\max H\), the word inducing \(b e_h b\) acts on \(B\)
+by sending only \(B_h\) to \(B_{h+1}\) and fixing the other states.
+Conjugating this action by powers of \(a\) gives each adjacent
+collapse on \(B\), whose successive application can send all of \(B\)
+to one state. This proves synchronization and shows why the theorem
+alone does not settle the full case.
+
+\section*{Crossings of a second word}
+For any word \(w\), let \(r_w=|A\cap Bw^{-1}|\) and
+\(s_w=|B\cap Aw^{-1}|\). In particular
+\(|Aw^{-1}|=p-r_w+s_w\).
+
+\begin{theorem}\label{thm:second-word}
+Fix an integer \(k\ge1\). Suppose a word \(w\) of positive length \(L\)
+satisfies either
+\[
+ r_w<s_w \qquad\text{or}\qquad k(r_w-s_w)>s_w.
+\]
+Then \(\rt\le (kn+q-1)(L+2n-4)\).
+\end{theorem}
+\begin{proof}
+In the first case take the row \(\nu\) with all coordinates one.
+The change in its total on \(A\) is \(-1\) for \(b\) and
+\(s_w-r_w>0\) for \(w\).
+In the second case with \(s>k\), give states of \(A\) weight \(k\)
+and states of \(B\) weight \(k+1\). The change on \(A\) under a word
+\(t\) is \(s_t-k(r_t-s_t)\), positive for \(b\) and negative for \(w\).
+In either case choose positive probabilities on \(b,w\) that make the
+mean change on \(A\) zero. Follow this random choice by the independent
+rotation \(a^J\) defined above and call the resulting random word \(W\).
+The mean preserves both cycle totals, so \(\mathbb E\,\nu[W]=\nu\).
+The word \(b\) has positive probability.
+If the second case holds with \(s\le k\), use \(\nu=\lambda\) and
+\(W=ba^J\), which have the same two properties.
+
+For a nonempty proper subset \(S\), choose a shortest word changing
+\(\nu\one_S\). A reset word changes it. The spans of
+\(\nu[t]-\nu\) for \(|t|\le j\), as in the proof of the first theorem,
+show that the shortest length is at most \(n-1\).
+The word begins with \(b\) since \(\nu[a]=\nu\). Write it \(bv\), so
+\(\nu[v]\one_S=\nu\one_S\). The values \(\nu[Wv]\one_S\) average to
+\(\nu\one_S\), and the outcome \(W=b\) differs from this mean.
+Some outcome strictly increases the weight at cost at most \(L+2n-4\).
+The integer weights have total at most \(kn+q\), proving the claim.
+\end{proof}
+
+In the family at the end of the preceding section, \(w=b^2\) has
+\(r_w=1,\ s_w=0\). Thus the second test with \(k=1\) gives
+\(\rt\le (n+q-1)(2n-2)\) for that family. The constant is independent
+of how many indices lie in \(H\).
+
+\section*{The missing and doubled states}
+Suppose \(\rank(b)=n-1\).
+The unique missing state \(y\) lies in \(A\), and the unique doubled
+state \(x\) lies in \(B\), because \(b\) decreases the ordinary total
+on \(A\) by one.
+
+\begin{lemma}\label{lem:reverse}
+The automaton is simple, meaning its only transition-preserved
+equivalence relations are equality and the universal relation.
+There is a word \(u\) of length at most \(2n-3\) such that
+\(xu\in A\) and \(yu\in B\).
+\end{lemma}
+\begin{proof}
+Consider a quotient with at least two states. Its induced \(a\) is
+a permutation, and its induced \(b\) must be singular because the
+quotient is synchronizing. A class missed by \(b\) is contained in
+\(\{y\}\). Thus \(\{y\}\), and by rotation every singleton in \(A\),
+is a class. A state of \(B\) crossing into \(A\) has singleton class
+as well, since all its classmates must map to the same point of \(A\)
+and each point of \(A\) has at most one \(b\)-preimage. Rotating on
+\(B\) finishes the simplicity proof.
+
+Of the \(p\) rotations \(a^i\), \(0\le i<p\), exactly \(r=s+1\ge2\)
+send \(y\) to an \(A\)-state crossing under \(b\). At most one of
+these rotations lets \(b\) merge \(xa^i\) and \(ya^i\), since a
+merged pair across the cycles would have to be the unique double
+fibre, with a prescribed member in \(A\). Choose another such \(i\).
+After \(a^ib\), the image of \(y\) is in \(B\). If the image of \(x\)
+is in \(A\), the claim follows.
+
+Otherwise we have two distinct states \(v_x,v_y\) of \(B\). States
+indistinguishable by all tests \([t]\one_A\) form a congruence, and
+the empty word distinguishes the two cycles. By simplicity some test
+therefore distinguishes \(v_x,v_y\). We may take \(|t|\le n-2\):
+the column spans generated by \(\one_Q\) and the columns
+\([v]\one_A\) for \(|v|\le j\) start in dimension two and stabilize
+upon equality of successive spans. The differences
+\(\one_A(v_xa^jt)-\one_A(v_ya^jt)\), with \(\one_A(v)\) here denoting
+the indicator at \(v\), sum to zero over \(0\le j<q\), and the term
+at \(j=0\) is nonzero. A positive term supplies
+\(u=a^ib a^jt\), of length at most \(p+q-1+n-2=2n-3\).
+\end{proof}
+
+For this \(u\) one has \(|A(bu)^{-1}|=|Au^{-1}|+1\), by the two
+defective fibres of \(b\). The first test of
+Theorem~\ref{thm:second-word} would follow if \(|Au^{-1}|\ge p\).
+The reversal lemma itself gives no such lower bound.
+For example, on \(\{0,\ldots,5\}\) take
+\(a=(0\,1\,2)(3\,4\,5)\) and
+\((0b,\ldots,5b)=(3,3,4,1,2,5)\). With \(A=\{0,1,2\}\) the crossing
+counts are \(3,2\); the automaton is strongly connected and the word
+\(baabaababaababaab\) resets it. Here \(x=3,\ y=0\) and \(u=b\)
+already reverses their cycles, yet
+\(|Ab^{-1}|=2\) and \(|A(b^2)^{-1}|=3=|A|\).
+
+In fact every nonempty proper subset \(S\) has words \(v_+,v_-\)
+of length at most \(4n-7\) satisfying
+\[
+ |S(bv_\pm)^{-1}|-|Sv_\pm^{-1}|=\pm1.
+\]
+To see this, put \(d=e_x-e_y\) and use the reversal word \(u\) of
+Lemma~\ref{lem:reverse}. The rotation average satisfies
+\(d[u]\Pi=-d\Pi\), because the two signed states exchanged cycles.
+Choose \(W=a^J\) or \(W=ua^J\) with equal probabilities, using the
+same rotation distribution in either case. Then \(\mathbb E\,d[W]=0\)
+and the empty word has positive probability.
+Simplicity distinguishes \(x,y\) with respect to the final set \(S\)
+by a word \(t\) of length at most \(n-2\), by the same column-span
+argument as in the lemma. The values \(d[Wt]\one_S\) average to zero
+and include the nonzero term \(d[t]\one_S\). They take values in
+\(\{-1,0,1\}\), so both signs occur, at the asserted cost.
+
+\section*{Extending subsets of the image of \(b\)}
+Let \(R=Qb\), \(m=|R|\ge2\). The next criterion uses the action
+on \(R\) of words ending in \(b\). It also applies when \(m<n-1\).
+
+\begin{theorem}\label{thm:restricted}
+Suppose words of length at most \(D\) restrict to permutations of
+\(R\) that generate a transitive group on \(R\). Suppose also that
+\((a^i b)|_R\) has rank at least \(m-1\) for \(0\le i<n\). Then
+\[
+ \rt\le 1+(m-1)(n+2mD).
+\]
+\end{theorem}
+\begin{proof}
+We use the following consequence of Zhu's orbital graph lemmas
+\cite[Lemmas 21 and 22]{zhu}. For distinct \(h,t\) in a transitive
+permutation group on \(m\) points, form the directed graph with arcs
+\((hv,tv)\) as \(v\) ranges over products of at most \(2m\) given
+generators, including the identity. Its weakly connected components
+are strongly connected. Indeed the cited lemmas identify its strong
+components with those of the full orbital graph, whose weak and
+strong components coincide by \cite[Lemma 15]{zhu}.
+In particular there is a directed path from \(t\) to \(h\) in the
+truncated graph. The original arc followed by this path gives a
+positive average of arc differences equal to zero, with positive
+weight on the original arc.
+
+For \(\varnothing\ne S\subsetneq R\), use the row \(\rho=\one_R^T\).
+Choose a shortest word ending in \(b\) that changes \(\rho\one_S\).
+Such a word exists since a reset word followed by \(b\) changes the
+count to \(0\) or \(m\). Its length is at most \(n\): if \(b\) alone
+does not change the count, shorten the prefix before the final \(b\)
+by applying the zero-sum span argument to the rows \(\rho[v]-\rho\)
+and the fixed column \([b]\one_S\). Write the chosen word as
+\(a^i b v\), where \(v\) is empty or ends in \(b\). By minimality
+\(\rho[v]\one_S=|S|\). Thus \(d=\rho[a^i b]-\rho\) satisfies
+\(d[v]\one_S\ne0\). Since \(a^i b\) maps \(R\) into \(R\) with
+rank at least \(m-1\), this nonzero row is \(e_h-e_t\) on \(R\)
+for distinct \(h,t\).
+
+Use the preceding arc average for this pair and evaluate its rows
+on \([v]\one_S\). The original row is nonzero on this column, so
+some row \(d[z]\) is positive on it. The word \(z\) costs at most
+\(2mD\) original letters and permutes \(R\), giving
+\[
+ \rho[a^i b z v]\one_S
+ =\rho[v]\one_S+d[zv]\one_S>|S|.
+\]
+Taking the preimage intersected with \(R\) therefore gains at least
+one state at cost \(n+2mD\). Starting at a singleton and iterating
+gives a word mapping all of \(R\) to that singleton: each intermediate
+intersection is contained in the corresponding full preimage.
+Prepend \(b\) to reset \(Q\).
+\end{proof}
+
+\paragraph{Adjacent preimages.}
+If \(\rank(b)=n-1\) and \(xb^{-1}=\{y,ya\}\), then
+\[
+ \rt\le 1+(n-2)(5n-4).
+\]
+Indeed \(R=Q\setminus\{y\}\), and \(a^i b\) merges at most one pair
+on any subset. Both \(P=b|_R\) and \(P_1=(ab)|_R\) are permutations
+of \(R\), since the respective inputs to \(b\) omit \(y\) or \(ya\).
+The group element \(P_1P^{-1}\) acts as \(a\) on \(B\) and as the
+cycle on \(A\setminus\{y\}\) obtained by skipping \(y\): the state
+whose \(a\)-image is \(y\) is sent to \(ya\) because \(yb=(ya)b\).
+Finally \(P\) sends \(ya\) into \(B\). The generated group is
+transitive, and Theorem~\ref{thm:restricted} applies with \(D=2\).
+For other positions of the two preimages these particular
+permutations need not exist.
+
+\begin{thebibliography}{1}
+\bibitem{zhu}
+Yinfeng Zhu, \emph{A Quadratic Upper Bound on the Reset Thresholds
+of Synchronizing Automata Containing a Transitive Permutation Group},
+FSTTCS 2024, LIPIcs 323, article 34.
+\end{thebibliography}
+\end{document}
